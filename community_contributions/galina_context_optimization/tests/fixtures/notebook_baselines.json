@@ -1,0 +1,442 @@
+{
+  "synthetic_claim": {
+    "status": "open",
+    "documents": [
+      {
+        "name": "Meridian Air cancellation notice",
+        "type": "carrier_report",
+        "content": "Carrier text with \u00e9, a newline\nand \"quotes\"."
+      },
+      {
+        "name": "Hotel receipt",
+        "type": "receipt",
+        "content": "Hotel Aurelia Fiumicino. Guest: Maya Patel. One night, June 18 to June 19, 2026. Total paid: $245.00."
+      },
+      {
+        "name": "Meal receipts",
+        "type": "receipt",
+        "content": "Hotel Aurelia restaurant, June 18, 2026, dinner: $62.00. Hotel Aurelia restaurant, June 19, 2026, breakfast: $33.00. Total: $95.00."
+      },
+      {
+        "name": "Taxi receipts",
+        "type": "receipt",
+        "content": "Taxi, FCO airport to Hotel Aurelia, June 18, 2026: $40.00. Taxi, Hotel Aurelia to FCO airport, June 19, 2026: $40.00. Total: $80.00."
+      }
+    ],
+    "amount_claimed": 420.0,
+    "items": [
+      {
+        "description": "Airport hotel, one night",
+        "category": "accommodation",
+        "amount": 245
+      },
+      {
+        "description": "Dinner and breakfast",
+        "category": "meals",
+        "amount": 95.0
+      },
+      {
+        "description": "Taxis between the airport and the hotel",
+        "category": "transport",
+        "amount": 80.0
+      }
+    ],
+    "story": "D\u00e9part annul\u00e9.\nLine with \"quotes\" and a \\ backslash.",
+    "summary": "Flight home canceled by the airline, rebooked the next morning",
+    "incident_location": "Rome, Italy",
+    "incident_date": "2026-06-18",
+    "submitted_on": "2026-06-24",
+    "claim_type": "trip_delay",
+    "customer_id": "CUS-3001",
+    "policy_id": "POL-2001",
+    "claim_id": "SYN-PARITY"
+  },
+  "baselines": {
+    "B2": {
+      "notebook": "labs/week1day2.ipynb",
+      "cells_sha256": {
+        "90b63687": "bf2e8c90ad3b519c92a85cba48b879a97d522864b6c76715e851d26e30d3d992",
+        "f52c8bb4": "74464d319525a12e659c0e5f14b8052918323db3bd23f50dc61e690c38aaa0c7"
+      },
+      "claim_1001_messages": [
+        {
+          "role": "system",
+          "content": "You are a claims handler at UnderCover Travel Insurance.\nDecide the claim you are given, using the policy wording below and the customer's policy record.\n\nChoose one decision:\n- approve: the wording covers the claim and the required documents are attached. Work out the payout using section 10.\n- decline: the wording does not cover the claim.\n- refer: a colleague needs to look at it, because a required document is missing, or the story and the documents disagree, or the wording does not settle the question.\n\n# UnderCover Travel Insurance: Policy Wording\n\nVersion 2026.1, for policies bought on or after January 1, 2026.\n\nThis document explains what your UnderCover policy covers, what it leaves out and how we work out what we pay. Your policy record shows your plan, any add-ons you bought, the dates of your covered trip and the travelers on it. All amounts are in US dollars.\n\n## 1. Your plan\n\n| Benefit | Economy | Premium | First |\n|---|---|---|---|\n| Trip Cancellation and Interruption, maximum | $1,500 | $5,000 | $10,000 |\n| Trip Delay, waiting period | 12 hours | 6 hours | 3 hours |\n| Trip Delay, maximum | $300 | $800 | $1,500 |\n| Baggage Delay, waiting period | 24 hours | 12 hours | 6 hours |\n| Baggage Delay, maximum | $100 | $300 | $500 |\n| Baggage and Personal Effects, maximum | $750 | $1,500 | $3,000 |\n| Per-item limit | $150 | $300 | $500 |\n| Passport and Travel Documents, maximum | $150 | $250 | $400 |\n| Emergency Medical, maximum | $25,000 | $100,000 | $250,000 |\n| Deductible | $100 | $50 | $0 |\n\nThe deductible applies once per claim to Baggage and Personal Effects and to Emergency Medical. It does not apply to the other benefits.\n\n## 2. Trip Cancellation and Interruption\n\nWe pay when you have to cancel your trip before it starts, or cut it short, for one of these reasons:\n\n1. Sickness, injury or death of you, a traveling companion or a family member, confirmed in writing by a physician.\n2. Severe weather or a natural disaster that stops your carrier's service for 24 hours or more.\n3. Your home or your destination is made uninhabitable by fire, flood or storm.\n4. You are called for jury duty or served with a court subpoena.\n5. You lose your job through no fault of your own after at least one year with the employer.\n\nWe do not pay for cancellation or interruption for any other reason.\n\nFor a cancellation we pay the prepaid trip costs that your suppliers will not refund. For an interruption we pay the unused prepaid costs that will not be refunded, plus a one-way economy fare home. We pay up to the trip cost on your policy record or your plan's maximum, whichever is lower. Refunds and credits from suppliers are taken off first.\n\n## 3. Trip Delay\n\nWe pay when your carrier delays you for at least your plan's waiting period because of a mechanical or crew problem, a canceled service, severe weather or a strike. The delay runs from the scheduled departure time to the time you actually depart.\n\nWe pay reasonable extra costs for meals, accommodation, local transport and rebooking fees during the delay, up to your plan's maximum. Send us the receipts and the carrier's confirmation of the delay and its cause. If a delay on your way home keeps you traveling past your return date, your cover continues until you get home.\n\n## 4. Baggage Delay\n\nWe pay when your carrier delivers your checked baggage at least your plan's waiting period after you arrive at your destination. We pay for essential clothing and toiletries bought while you wait, up to your plan's maximum. Send us the receipts and the carrier's delayed baggage report. This benefit does not apply on your journey home.\n\n## 5. Baggage and Personal Effects\n\nWe pay for loss, theft or accidental damage to your baggage and personal belongings during your covered trip, up to your plan's maximum.\n\n- The per-item limit applies to every item. A pair or a set, such as a pair of shoes, a suit or a camera with its lens, counts as one item.\n- Your carrier pays first. Anything a carrier, hotel or other party pays you for the same loss is taken off what we pay.\n- Theft must be reported to the local police within 24 hours, and we need a copy of the police report.\n- Loss or damage by a carrier must be reported to the carrier, and we need a copy of its report.\n- For accidental damage we need a repair estimate or a statement that the item cannot be repaired.\n\nWe do not pay for:\n\n- Belongings left unattended. Unattended means out of your sight and out of your reach in a place the public can get to. Belongings in a vehicle are unattended unless they are locked in the trunk or the glove compartment and out of sight.\n- Cash above $100.\n- Wear and tear, or gradual deterioration.\n- Damage caused by moths, vermin, insects or pets.\n- The value of information. For a laptop, a drive, a notebook or a document we pay for the physical item, and we do not pay for the data, the writing or the work it holds.\n\n## 6. Passport and Travel Documents\n\nIf your passport or visa is lost, stolen, damaged or destroyed during your covered trip, we pay the replacement fees, the photos, and reasonable local travel to the embassy or consulate, up to your plan's maximum. Send us the receipts and a short account of what happened.\n\n## 7. Emergency Medical\n\nWe pay for necessary treatment of a sudden sickness or injury during your covered trip, up to your plan's maximum. Send us the itemized bill and the medical records from the visit.\n\nWe do not pay for:\n\n- Pre-existing conditions. A condition is pre-existing if, in the 60 days before you bought the policy, you had symptoms of it, saw a physician about it, received treatment for it or had a change in medication for it. The Pre-Existing Condition Waiver removes this exclusion.\n- Injuries from adventure sports, unless you bought the Adventure Sports add-on.\n- Treatment that can reasonably wait until you are home.\n\n## 8. Add-ons\n\n**Adventure Sports.** Adventure sports are bungee jumping, skydiving, paragliding, scuba diving deeper than 10 meters (33 feet), heli-skiing, roped mountaineering and white-water rafting above grade 3. With this add-on we cover injuries from these sports, provided you hold any certification the activity requires and stay within its limits.\n\n**Pre-Existing Condition Waiver.** With this add-on the pre-existing condition exclusion in section 7 does not apply.\n\n**Electronics Plus.** With this add-on the per-item limit for electronics is $1,200. Electronics are phones, tablets, laptops, cameras and their lenses, e-readers and smartwatches.\n\n## 9. General exclusions\n\nNo benefit pays for:\n\n- Anything that happens outside the dates of your covered trip.\n- Events that were publicly known before you bought the policy, such as a named storm or an announced strike.\n- Consequential losses, which are losses that follow indirectly from an incident, such as lost earnings, missed events or contractual penalties.\n- Losses while you are breaking the law or impaired by alcohol or drugs.\n- War, civil unrest and nuclear incidents.\n- Any claim supported by false statements or altered documents.\n\n## 10. How we work out your payment\n\n1. We start with the eligible amount of each item or expense. For belongings that is the amount claimed or the per-item limit, whichever is lower.\n2. We take off anything a carrier or another party has paid you for the same loss.\n3. We take off the deductible, where it applies.\n4. We pay the result, up to the maximum for the benefit.\n\n## 11. How to claim\n\nFile your claim within 90 days of the incident. Tell us what happened in your own words, list what you are claiming and attach the documents named in the section for your benefit. If a document is missing we will ask you for it, and the claim waits until it arrives.\n\n## 12. Definitions\n\n- **Carrier:** an airline, railway, ferry, cruise or coach company that you have a ticket with.\n- **Covered trip:** the trip on your policy record, from the departure date to the return date.\n- **Family member:** your spouse or partner, child, parent, sibling, grandparent or grandchild.\n- **Physician:** a licensed medical doctor who is not you, a traveling companion or a family member.\n- **Traveling companion:** a person named as a traveler on your policy record.\n\n"
+        },
+        {
+          "role": "user",
+          "content": "# Policy record\n\n{\n  \"policy_id\": \"POL-2001\",\n  \"customer_id\": \"CUS-3001\",\n  \"plan\": \"premium\",\n  \"add_ons\": [],\n  \"purchased_on\": \"2026-04-22\",\n  \"sold_through\": \"Meridian Air checkout\",\n  \"trip\": {\n    \"destination\": \"Rome, Italy\",\n    \"departs_on\": \"2026-06-10\",\n    \"returns_on\": \"2026-06-18\",\n    \"trip_cost\": 3100.0\n  },\n  \"travelers\": [\n    \"Maya Patel\"\n  ],\n  \"status\": \"active\"\n}\n\n# Claim\n\n{\n  \"claim_id\": \"CLM-1001\",\n  \"policy_id\": \"POL-2001\",\n  \"customer_id\": \"CUS-3001\",\n  \"claim_type\": \"trip_delay\",\n  \"submitted_on\": \"2026-06-24\",\n  \"incident_date\": \"2026-06-18\",\n  \"incident_location\": \"Rome, Italy\",\n  \"summary\": \"Flight home canceled by the airline, rebooked the next morning\",\n  \"story\": \"My flight home from Rome on June 18 was canceled by Meridian Air about two hours before departure because of a crew problem. The next seat they could give me was at 6:55 the following morning. I booked a hotel near the airport, had dinner and breakfast there, and took taxis between the airport and the hotel. I am claiming the hotel, the meals and the taxis, and all of the receipts are attached.\",\n  \"items\": [\n    {\n      \"description\": \"Airport hotel, one night\",\n      \"category\": \"accommodation\",\n      \"amount\": 245.0\n    },\n    {\n      \"description\": \"Dinner and breakfast\",\n      \"category\": \"meals\",\n      \"amount\": 95.0\n    },\n    {\n      \"description\": \"Taxis between the airport and the hotel\",\n      \"category\": \"transport\",\n      \"amount\": 80.0\n    }\n  ],\n  \"amount_claimed\": 420.0,\n  \"documents\": [\n    {\n      \"name\": \"Meridian Air cancellation notice\",\n      \"type\": \"carrier_report\",\n      \"content\": \"Meridian Air. Flight MA 611 Rome FCO to Newark EWR, scheduled departure June 18, 2026 at 11:40, was canceled because of crew availability. Passenger Maya Patel was rebooked on MA 613, which departed June 19, 2026 at 06:55.\"\n    },\n    {\n      \"name\": \"Hotel receipt\",\n      \"type\": \"receipt\",\n      \"content\": \"Hotel Aurelia Fiumicino. Guest: Maya Patel. One night, June 18 to June 19, 2026. Total paid: $245.00.\"\n    },\n    {\n      \"name\": \"Meal receipts\",\n      \"type\": \"receipt\",\n      \"content\": \"Hotel Aurelia restaurant, June 18, 2026, dinner: $62.00. Hotel Aurelia restaurant, June 19, 2026, breakfast: $33.00. Total: $95.00.\"\n    },\n    {\n      \"name\": \"Taxi receipts\",\n      \"type\": \"receipt\",\n      \"content\": \"Taxi, FCO airport to Hotel Aurelia, June 18, 2026: $40.00. Taxi, Hotel Aurelia to FCO airport, June 19, 2026: $40.00. Total: $80.00.\"\n    }\n  ],\n  \"status\": \"open\"\n}\n"
+        }
+      ],
+      "synthetic_messages": [
+        {
+          "role": "system",
+          "content": "You are a claims handler at UnderCover Travel Insurance.\nDecide the claim you are given, using the policy wording below and the customer's policy record.\n\nChoose one decision:\n- approve: the wording covers the claim and the required documents are attached. Work out the payout using section 10.\n- decline: the wording does not cover the claim.\n- refer: a colleague needs to look at it, because a required document is missing, or the story and the documents disagree, or the wording does not settle the question.\n\n# UnderCover Travel Insurance: Policy Wording\n\nVersion 2026.1, for policies bought on or after January 1, 2026.\n\nThis document explains what your UnderCover policy covers, what it leaves out and how we work out what we pay. Your policy record shows your plan, any add-ons you bought, the dates of your covered trip and the travelers on it. All amounts are in US dollars.\n\n## 1. Your plan\n\n| Benefit | Economy | Premium | First |\n|---|---|---|---|\n| Trip Cancellation and Interruption, maximum | $1,500 | $5,000 | $10,000 |\n| Trip Delay, waiting period | 12 hours | 6 hours | 3 hours |\n| Trip Delay, maximum | $300 | $800 | $1,500 |\n| Baggage Delay, waiting period | 24 hours | 12 hours | 6 hours |\n| Baggage Delay, maximum | $100 | $300 | $500 |\n| Baggage and Personal Effects, maximum | $750 | $1,500 | $3,000 |\n| Per-item limit | $150 | $300 | $500 |\n| Passport and Travel Documents, maximum | $150 | $250 | $400 |\n| Emergency Medical, maximum | $25,000 | $100,000 | $250,000 |\n| Deductible | $100 | $50 | $0 |\n\nThe deductible applies once per claim to Baggage and Personal Effects and to Emergency Medical. It does not apply to the other benefits.\n\n## 2. Trip Cancellation and Interruption\n\nWe pay when you have to cancel your trip before it starts, or cut it short, for one of these reasons:\n\n1. Sickness, injury or death of you, a traveling companion or a family member, confirmed in writing by a physician.\n2. Severe weather or a natural disaster that stops your carrier's service for 24 hours or more.\n3. Your home or your destination is made uninhabitable by fire, flood or storm.\n4. You are called for jury duty or served with a court subpoena.\n5. You lose your job through no fault of your own after at least one year with the employer.\n\nWe do not pay for cancellation or interruption for any other reason.\n\nFor a cancellation we pay the prepaid trip costs that your suppliers will not refund. For an interruption we pay the unused prepaid costs that will not be refunded, plus a one-way economy fare home. We pay up to the trip cost on your policy record or your plan's maximum, whichever is lower. Refunds and credits from suppliers are taken off first.\n\n## 3. Trip Delay\n\nWe pay when your carrier delays you for at least your plan's waiting period because of a mechanical or crew problem, a canceled service, severe weather or a strike. The delay runs from the scheduled departure time to the time you actually depart.\n\nWe pay reasonable extra costs for meals, accommodation, local transport and rebooking fees during the delay, up to your plan's maximum. Send us the receipts and the carrier's confirmation of the delay and its cause. If a delay on your way home keeps you traveling past your return date, your cover continues until you get home.\n\n## 4. Baggage Delay\n\nWe pay when your carrier delivers your checked baggage at least your plan's waiting period after you arrive at your destination. We pay for essential clothing and toiletries bought while you wait, up to your plan's maximum. Send us the receipts and the carrier's delayed baggage report. This benefit does not apply on your journey home.\n\n## 5. Baggage and Personal Effects\n\nWe pay for loss, theft or accidental damage to your baggage and personal belongings during your covered trip, up to your plan's maximum.\n\n- The per-item limit applies to every item. A pair or a set, such as a pair of shoes, a suit or a camera with its lens, counts as one item.\n- Your carrier pays first. Anything a carrier, hotel or other party pays you for the same loss is taken off what we pay.\n- Theft must be reported to the local police within 24 hours, and we need a copy of the police report.\n- Loss or damage by a carrier must be reported to the carrier, and we need a copy of its report.\n- For accidental damage we need a repair estimate or a statement that the item cannot be repaired.\n\nWe do not pay for:\n\n- Belongings left unattended. Unattended means out of your sight and out of your reach in a place the public can get to. Belongings in a vehicle are unattended unless they are locked in the trunk or the glove compartment and out of sight.\n- Cash above $100.\n- Wear and tear, or gradual deterioration.\n- Damage caused by moths, vermin, insects or pets.\n- The value of information. For a laptop, a drive, a notebook or a document we pay for the physical item, and we do not pay for the data, the writing or the work it holds.\n\n## 6. Passport and Travel Documents\n\nIf your passport or visa is lost, stolen, damaged or destroyed during your covered trip, we pay the replacement fees, the photos, and reasonable local travel to the embassy or consulate, up to your plan's maximum. Send us the receipts and a short account of what happened.\n\n## 7. Emergency Medical\n\nWe pay for necessary treatment of a sudden sickness or injury during your covered trip, up to your plan's maximum. Send us the itemized bill and the medical records from the visit.\n\nWe do not pay for:\n\n- Pre-existing conditions. A condition is pre-existing if, in the 60 days before you bought the policy, you had symptoms of it, saw a physician about it, received treatment for it or had a change in medication for it. The Pre-Existing Condition Waiver removes this exclusion.\n- Injuries from adventure sports, unless you bought the Adventure Sports add-on.\n- Treatment that can reasonably wait until you are home.\n\n## 8. Add-ons\n\n**Adventure Sports.** Adventure sports are bungee jumping, skydiving, paragliding, scuba diving deeper than 10 meters (33 feet), heli-skiing, roped mountaineering and white-water rafting above grade 3. With this add-on we cover injuries from these sports, provided you hold any certification the activity requires and stay within its limits.\n\n**Pre-Existing Condition Waiver.** With this add-on the pre-existing condition exclusion in section 7 does not apply.\n\n**Electronics Plus.** With this add-on the per-item limit for electronics is $1,200. Electronics are phones, tablets, laptops, cameras and their lenses, e-readers and smartwatches.\n\n## 9. General exclusions\n\nNo benefit pays for:\n\n- Anything that happens outside the dates of your covered trip.\n- Events that were publicly known before you bought the policy, such as a named storm or an announced strike.\n- Consequential losses, which are losses that follow indirectly from an incident, such as lost earnings, missed events or contractual penalties.\n- Losses while you are breaking the law or impaired by alcohol or drugs.\n- War, civil unrest and nuclear incidents.\n- Any claim supported by false statements or altered documents.\n\n## 10. How we work out your payment\n\n1. We start with the eligible amount of each item or expense. For belongings that is the amount claimed or the per-item limit, whichever is lower.\n2. We take off anything a carrier or another party has paid you for the same loss.\n3. We take off the deductible, where it applies.\n4. We pay the result, up to the maximum for the benefit.\n\n## 11. How to claim\n\nFile your claim within 90 days of the incident. Tell us what happened in your own words, list what you are claiming and attach the documents named in the section for your benefit. If a document is missing we will ask you for it, and the claim waits until it arrives.\n\n## 12. Definitions\n\n- **Carrier:** an airline, railway, ferry, cruise or coach company that you have a ticket with.\n- **Covered trip:** the trip on your policy record, from the departure date to the return date.\n- **Family member:** your spouse or partner, child, parent, sibling, grandparent or grandchild.\n- **Physician:** a licensed medical doctor who is not you, a traveling companion or a family member.\n- **Traveling companion:** a person named as a traveler on your policy record.\n\n"
+        },
+        {
+          "role": "user",
+          "content": "# Policy record\n\n{\n  \"policy_id\": \"POL-2001\",\n  \"customer_id\": \"CUS-3001\",\n  \"plan\": \"premium\",\n  \"add_ons\": [],\n  \"purchased_on\": \"2026-04-22\",\n  \"sold_through\": \"Meridian Air checkout\",\n  \"trip\": {\n    \"destination\": \"Rome, Italy\",\n    \"departs_on\": \"2026-06-10\",\n    \"returns_on\": \"2026-06-18\",\n    \"trip_cost\": 3100.0\n  },\n  \"travelers\": [\n    \"Maya Patel\"\n  ],\n  \"status\": \"active\"\n}\n\n# Claim\n\n{\n  \"status\": \"open\",\n  \"documents\": [\n    {\n      \"name\": \"Meridian Air cancellation notice\",\n      \"type\": \"carrier_report\",\n      \"content\": \"Carrier text with \\u00e9, a newline\\nand \\\"quotes\\\".\"\n    },\n    {\n      \"name\": \"Hotel receipt\",\n      \"type\": \"receipt\",\n      \"content\": \"Hotel Aurelia Fiumicino. Guest: Maya Patel. One night, June 18 to June 19, 2026. Total paid: $245.00.\"\n    },\n    {\n      \"name\": \"Meal receipts\",\n      \"type\": \"receipt\",\n      \"content\": \"Hotel Aurelia restaurant, June 18, 2026, dinner: $62.00. Hotel Aurelia restaurant, June 19, 2026, breakfast: $33.00. Total: $95.00.\"\n    },\n    {\n      \"name\": \"Taxi receipts\",\n      \"type\": \"receipt\",\n      \"content\": \"Taxi, FCO airport to Hotel Aurelia, June 18, 2026: $40.00. Taxi, Hotel Aurelia to FCO airport, June 19, 2026: $40.00. Total: $80.00.\"\n    }\n  ],\n  \"amount_claimed\": 420.0,\n  \"items\": [\n    {\n      \"description\": \"Airport hotel, one night\",\n      \"category\": \"accommodation\",\n      \"amount\": 245\n    },\n    {\n      \"description\": \"Dinner and breakfast\",\n      \"category\": \"meals\",\n      \"amount\": 95.0\n    },\n    {\n      \"description\": \"Taxis between the airport and the hotel\",\n      \"category\": \"transport\",\n      \"amount\": 80.0\n    }\n  ],\n  \"story\": \"D\\u00e9part annul\\u00e9.\\nLine with \\\"quotes\\\" and a \\\\ backslash.\",\n  \"summary\": \"Flight home canceled by the airline, rebooked the next morning\",\n  \"incident_location\": \"Rome, Italy\",\n  \"incident_date\": \"2026-06-18\",\n  \"submitted_on\": \"2026-06-24\",\n  \"claim_type\": \"trip_delay\",\n  \"customer_id\": \"CUS-3001\",\n  \"policy_id\": \"POL-2001\",\n  \"claim_id\": \"SYN-PARITY\"\n}\n"
+        }
+      ],
+      "message_sha256": {
+        "CLM-1001": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "60e374366a599abddd641c19deaac6709fa810b11dacdb0c7ff95328c6fa18b0"
+        ],
+        "CLM-1002": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "b0a15714514bdc266ab18c8434e593ffa7d6852689433daf1738dcf5674e9678"
+        ],
+        "CLM-1003": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "6164b83a10eabaef76372f3ef88fb1a56f3967812454c826557544c9af9e3ab5"
+        ],
+        "CLM-1004": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "af4902a83be21db3f40566f127284ccf9f75cf0c9c4f699a54962632089b8159"
+        ],
+        "CLM-1005": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "b2ef1412f1cbc5c95a6156ba2d9ae1efe8d10b88612e2974a0e7981b07cc7f4c"
+        ],
+        "CLM-1006": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "64a8734368b5b3cf2af44317e136dcf5cb5ef6c7d136fae937139a423508ece7"
+        ],
+        "CLM-1007": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "9574c3f7ca1ad584ea42e709e10dd7202f3044dc0dedefb6062587640a6cbaad"
+        ],
+        "CLM-1008": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "6003f49d2d2563f60c57650378080fe686b95117a371011cfa24b00d42502b46"
+        ],
+        "CLM-1009": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "c65333e3f21d653e34364c6f5da3808aa6708e520c1b278901923b69ebfa68ad"
+        ],
+        "CLM-1010": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "3abe53448c8104de48198ff1ad6e73bea57f13adee662dbadb214606eba859a3"
+        ],
+        "CLM-1011": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "b14701a5cff6a093bc12de39c35e615f6c5d12be25e5adcd5f95047209e5da2c"
+        ],
+        "CLM-1012": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "f5053fd19b6987d046afea8dff2a89397f7992da830dd638db53333c00820913"
+        ],
+        "CLM-1013": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "3de0bfaa4af62b9cc418a767f488b70bcf68f0bcb2d680e7c99836b833068ff7"
+        ],
+        "CLM-1014": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "a7c94a2e132aba9b10b901990ee51d9fba22f63bc1be06b68b9aa81489c60a2f"
+        ],
+        "CLM-1015": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "0ce5f9d06befdc2280195d4c7a9883786f863b4ec28f6f2d747cf99365ce6d83"
+        ],
+        "CLM-1016": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "e52cfea8b745ff9bc62ed8368ae8cba441e67dab1ad2124f540e530014dea431"
+        ],
+        "CLM-1017": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "cd3e6f7e12da0ad787be0cc9020a600f39fc94d5958a5b8a2f3ce8fecac41963"
+        ],
+        "CLM-1018": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "1b12e935fdb123573ccc1c8a88729ac7488a9cdef96e8559ce4b2fe6d3cd459e"
+        ],
+        "CLM-1019": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "2ff0c619086b4bdeb256c4913962d34308645d92ef358414d40a8f424e56fd5e"
+        ],
+        "CLM-1020": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "2a0eb340a2a1fa72da0b1cb150d7bca25e8cea3fd59988283462c1dc081b549d"
+        ],
+        "CLM-1021": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "f868cfa8b0b38ce5aacd26e39424bbf80369987f8292c6a67525c9af7e424f32"
+        ],
+        "CLM-1022": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "5f9e5a6730b93e32ed79a62f5a603794329472bbc1b416245b1ffe7659dc71d8"
+        ],
+        "CLM-1023": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "c689ceff6669a7bd2fa18d9c6ad123c66540c75455cdbd07134b220749ee50af"
+        ],
+        "CLM-1024": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "8d76798c8659d271824b2e26b4abfceb86f0ec879c73cd1f4760de5f0f9f95de"
+        ],
+        "CLM-1025": [
+          "b6491f73a02caaeca2e43ff4ee31c5342dcd5c0f584170f1c8edd20e0da06d49",
+          "2c4c7feb8d68c2c9e68481595e8db39c27fe0def8a205f3056e3b4bd67d0c2a2"
+        ]
+      },
+      "response_schema": {
+        "description": "A claims handler's decision on one claim.",
+        "properties": {
+          "rationale": {
+            "description": "2-3 sentences to explain the decision along with the relevant section of the policy",
+            "title": "Rationale",
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "approve",
+              "decline",
+              "refer"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "payout": {
+            "description": "The amount to pay in US dollars, or 0 for a decline or a referral",
+            "title": "Payout",
+            "type": "number"
+          }
+        },
+        "required": [
+          "rationale",
+          "decision",
+          "payout"
+        ],
+        "title": "ClaimDecision",
+        "type": "object"
+      },
+      "openai_strict_schema": {
+        "description": "A claims handler's decision on one claim.",
+        "properties": {
+          "rationale": {
+            "description": "2-3 sentences to explain the decision along with the relevant section of the policy",
+            "title": "Rationale",
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "approve",
+              "decline",
+              "refer"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "payout": {
+            "description": "The amount to pay in US dollars, or 0 for a decline or a referral",
+            "title": "Payout",
+            "type": "number"
+          }
+        },
+        "required": [
+          "rationale",
+          "decision",
+          "payout"
+        ],
+        "title": "ClaimDecision",
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    "B4": {
+      "notebook": "labs/week1day4.ipynb",
+      "cells_sha256": {
+        "09b1a74d": "0ee4c70716d48bb9f5551f63cfdb8992c68c8aaae3b3e225177e6f85a7591f08",
+        "6959cde1": "19aa8fd5405a0791e790be33aeb4bab33320c2f485c5a1673defe64923d5ff91",
+        "15820851": "cf2f208e032550f72ad10424e667aefa86b02f5a9c524fac9c516451e6dc7ead",
+        "c531266c": "bf2e8c90ad3b519c92a85cba48b879a97d522864b6c76715e851d26e30d3d992"
+      },
+      "claim_1001_messages": [
+        {
+          "role": "system",
+          "content": "You are a claims handler at UnderCover Travel Insurance.\nDecide the claim you are given, using the policy wording below and the customer's policy record.\n\nChoose one decision:\n- approve: the wording covers the claim and the required documents are attached. Work out the payout using the Payment section.\n- decline: the wording does not cover the claim.\n- refer: a colleague needs to look at it, because a required document is missing, or the story and the documents disagree, or the wording does not settle the question.\n\n# UnderCover Travel Insurance: Policy Wording, short version\n\nAll amounts are in US dollars. The policy record shows the plan, the add-ons, the trip dates, the trip cost and the travelers.\n\n## Limits\n\n| Benefit | Economy | Premium | First |\n|---|---|---|---|\n| Cancellation and Interruption maximum | 1,500 | 5,000 | 10,000 |\n| Trip Delay waiting period, hours | 12 | 6 | 3 |\n| Trip Delay maximum | 300 | 800 | 1,500 |\n| Baggage Delay waiting period, hours | 24 | 12 | 6 |\n| Baggage Delay maximum | 100 | 300 | 500 |\n| Baggage maximum | 750 | 1,500 | 3,000 |\n| Per-item limit | 150 | 300 | 500 |\n| Passport maximum | 150 | 250 | 400 |\n| Emergency Medical maximum | 25,000 | 100,000 | 250,000 |\n| Deductible | 100 | 50 | 0 |\n\nThe deductible comes off once per claim, for Baggage and for Emergency Medical only.\n\n## Trip Delay\n\nThe carrier delays departure by at least the waiting period because of a mechanical or crew problem, a canceled service, severe weather or a strike. Pays meals, accommodation, local transport and rebooking fees during the delay, up to the maximum. Needs the receipts and the carrier's confirmation of the delay and its cause.\n\n## Never covered\n\nAnything outside the trip dates; events publicly known before the policy was bought; consequential losses such as lost earnings, missed events or penalties; losses while breaking the law or impaired by alcohol or drugs; war, civil unrest and nuclear incidents; false statements or altered documents.\n\n## Payment\n\n1. Each item at the amount claimed or the per-item limit, whichever is lower.\n2. Take off what a carrier or another party paid.\n3. Take off the deductible where it applies.\n4. Pay the result, up to the benefit maximum.\n\n## Claims\n\nFile within 90 days of the incident. If a required document is missing, refer the claim. A family member is a spouse or partner, child, parent, sibling, grandparent or grandchild. A physician is a licensed doctor who is not the traveler, a companion or a family member. A traveling companion is a traveler named on the policy record.\n"
+        },
+        {
+          "role": "user",
+          "content": "# Policy record\n\n{\"plan\": \"premium\", \"add_ons\": [], \"purchased_on\": \"2026-04-22\", \"trip\": {\"destination\": \"Rome, Italy\", \"departs_on\": \"2026-06-10\", \"returns_on\": \"2026-06-18\", \"trip_cost\": 3100.0}, \"travelers\": [\"Maya Patel\"]}\n\n# Claim\n\n{\"claim_id\": \"CLM-1001\", \"claim_type\": \"trip_delay\", \"submitted_on\": \"2026-06-24\", \"incident_date\": \"2026-06-18\", \"incident_location\": \"Rome, Italy\", \"summary\": \"Flight home canceled by the airline, rebooked the next morning\", \"story\": \"My flight home from Rome on June 18 was canceled by Meridian Air about two hours before departure because of a crew problem. The next seat they could give me was at 6:55 the following morning. I booked a hotel near the airport, had dinner and breakfast there, and took taxis between the airport and the hotel. I am claiming the hotel, the meals and the taxis, and all of the receipts are attached.\", \"items\": [{\"description\": \"Airport hotel, one night\", \"category\": \"accommodation\", \"amount\": 245.0}, {\"description\": \"Dinner and breakfast\", \"category\": \"meals\", \"amount\": 95.0}, {\"description\": \"Taxis between the airport and the hotel\", \"category\": \"transport\", \"amount\": 80.0}], \"amount_claimed\": 420.0, \"documents\": [{\"name\": \"Meridian Air cancellation notice\", \"type\": \"carrier_report\"}, {\"name\": \"Hotel receipt\", \"type\": \"receipt\"}, {\"name\": \"Meal receipts\", \"type\": \"receipt\"}, {\"name\": \"Taxi receipts\", \"type\": \"receipt\"}]}\n"
+        }
+      ],
+      "synthetic_messages": [
+        {
+          "role": "system",
+          "content": "You are a claims handler at UnderCover Travel Insurance.\nDecide the claim you are given, using the policy wording below and the customer's policy record.\n\nChoose one decision:\n- approve: the wording covers the claim and the required documents are attached. Work out the payout using the Payment section.\n- decline: the wording does not cover the claim.\n- refer: a colleague needs to look at it, because a required document is missing, or the story and the documents disagree, or the wording does not settle the question.\n\n# UnderCover Travel Insurance: Policy Wording, short version\n\nAll amounts are in US dollars. The policy record shows the plan, the add-ons, the trip dates, the trip cost and the travelers.\n\n## Limits\n\n| Benefit | Economy | Premium | First |\n|---|---|---|---|\n| Cancellation and Interruption maximum | 1,500 | 5,000 | 10,000 |\n| Trip Delay waiting period, hours | 12 | 6 | 3 |\n| Trip Delay maximum | 300 | 800 | 1,500 |\n| Baggage Delay waiting period, hours | 24 | 12 | 6 |\n| Baggage Delay maximum | 100 | 300 | 500 |\n| Baggage maximum | 750 | 1,500 | 3,000 |\n| Per-item limit | 150 | 300 | 500 |\n| Passport maximum | 150 | 250 | 400 |\n| Emergency Medical maximum | 25,000 | 100,000 | 250,000 |\n| Deductible | 100 | 50 | 0 |\n\nThe deductible comes off once per claim, for Baggage and for Emergency Medical only.\n\n## Trip Delay\n\nThe carrier delays departure by at least the waiting period because of a mechanical or crew problem, a canceled service, severe weather or a strike. Pays meals, accommodation, local transport and rebooking fees during the delay, up to the maximum. Needs the receipts and the carrier's confirmation of the delay and its cause.\n\n## Never covered\n\nAnything outside the trip dates; events publicly known before the policy was bought; consequential losses such as lost earnings, missed events or penalties; losses while breaking the law or impaired by alcohol or drugs; war, civil unrest and nuclear incidents; false statements or altered documents.\n\n## Payment\n\n1. Each item at the amount claimed or the per-item limit, whichever is lower.\n2. Take off what a carrier or another party paid.\n3. Take off the deductible where it applies.\n4. Pay the result, up to the benefit maximum.\n\n## Claims\n\nFile within 90 days of the incident. If a required document is missing, refer the claim. A family member is a spouse or partner, child, parent, sibling, grandparent or grandchild. A physician is a licensed doctor who is not the traveler, a companion or a family member. A traveling companion is a traveler named on the policy record.\n"
+        },
+        {
+          "role": "user",
+          "content": "# Policy record\n\n{\"plan\": \"premium\", \"add_ons\": [], \"purchased_on\": \"2026-04-22\", \"trip\": {\"destination\": \"Rome, Italy\", \"departs_on\": \"2026-06-10\", \"returns_on\": \"2026-06-18\", \"trip_cost\": 3100.0}, \"travelers\": [\"Maya Patel\"]}\n\n# Claim\n\n{\"documents\": [{\"name\": \"Meridian Air cancellation notice\", \"type\": \"carrier_report\"}, {\"name\": \"Hotel receipt\", \"type\": \"receipt\"}, {\"name\": \"Meal receipts\", \"type\": \"receipt\"}, {\"name\": \"Taxi receipts\", \"type\": \"receipt\"}], \"amount_claimed\": 420.0, \"items\": [{\"description\": \"Airport hotel, one night\", \"category\": \"accommodation\", \"amount\": 245}, {\"description\": \"Dinner and breakfast\", \"category\": \"meals\", \"amount\": 95.0}, {\"description\": \"Taxis between the airport and the hotel\", \"category\": \"transport\", \"amount\": 80.0}], \"story\": \"D\\u00e9part annul\\u00e9.\\nLine with \\\"quotes\\\" and a \\\\ backslash.\", \"summary\": \"Flight home canceled by the airline, rebooked the next morning\", \"incident_location\": \"Rome, Italy\", \"incident_date\": \"2026-06-18\", \"submitted_on\": \"2026-06-24\", \"claim_type\": \"trip_delay\", \"claim_id\": \"SYN-PARITY\"}\n"
+        }
+      ],
+      "message_sha256": {
+        "CLM-1001": [
+          "7ba9e0a9e784cf1aebee187ae107981aa190e980a346d5e4e7fe124fc60d9b89",
+          "ee95a1a9eddd00b6b6613af1a2f5677dee7a37db436486eb0be2eb3bb6a11006"
+        ],
+        "CLM-1002": [
+          "96418b8b2191fcb5b7ed347cd81441c8a17895d10b96cbf1e506a96ef98f4592",
+          "7d2f9c340040c101f4342cfff56ca5d353acc4d66705f4517c2edc8cddc8829d"
+        ],
+        "CLM-1003": [
+          "956cf4a13fd9bd16ab1c873d2db5f3630c7ba099719baffb6b72cc4cb1d303c1",
+          "36156ab9c138498e8e0729fbbc0ef0910ede3e900c8f3fbdecf68e6848d321b8"
+        ],
+        "CLM-1004": [
+          "f1790970521015aae6ef2e8c2196d72864078bf942cad41f57b3a30923efd2d9",
+          "f876924fb296702207ce7c9e913864889dc21157562d02dcd4caf89354a3622c"
+        ],
+        "CLM-1005": [
+          "614f835953662281c5b81dd50dc934538cd2333ac27544b70bd90b0b66c1f4a1",
+          "1111e8de8dc2e5517e96bdd0ef020bef4455c48a91d71b6bd9fa95ddedef1f2c"
+        ],
+        "CLM-1006": [
+          "956cf4a13fd9bd16ab1c873d2db5f3630c7ba099719baffb6b72cc4cb1d303c1",
+          "e8603b251b07d7532375190f7f2d3ded1be80e5ba17a8e524c5884d428ac0ed0"
+        ],
+        "CLM-1007": [
+          "96418b8b2191fcb5b7ed347cd81441c8a17895d10b96cbf1e506a96ef98f4592",
+          "167fe502074f135a6b009945197f4d87585e4e0a3832479a50a93f7225f341c5"
+        ],
+        "CLM-1008": [
+          "f6615c04d23148c861f9c0ca6323fb2b474f362a8863c70076d2cf8aee30a08a",
+          "0ae94825c3a76571e63c7781a839834ae4779f276f3c2f64bf5621bdefd8a445"
+        ],
+        "CLM-1009": [
+          "09f14d053e0bea77eb79e24c4ef5f4113f39cc8c5c4490b3adf91e2ce76019bb",
+          "1a32ff8a80967084679a0d2fc6ce169729b366c8c8e25c227b76c7410ef8c661"
+        ],
+        "CLM-1010": [
+          "956cf4a13fd9bd16ab1c873d2db5f3630c7ba099719baffb6b72cc4cb1d303c1",
+          "a5b5a26017c0318ef0331cc776bff44aaa7b4f03bb7113ae3b86d6f1377652f8"
+        ],
+        "CLM-1011": [
+          "96418b8b2191fcb5b7ed347cd81441c8a17895d10b96cbf1e506a96ef98f4592",
+          "a35cce44752bdbedca9a98f0f2607c88a47c8b9bf5a67ea87935032d5f2c8623"
+        ],
+        "CLM-1012": [
+          "96418b8b2191fcb5b7ed347cd81441c8a17895d10b96cbf1e506a96ef98f4592",
+          "567c0d407c16133a34eaa896f4889409c6e9238653a9dbacdd643ed802187105"
+        ],
+        "CLM-1013": [
+          "7ba9e0a9e784cf1aebee187ae107981aa190e980a346d5e4e7fe124fc60d9b89",
+          "30a42bd3930912141ab2da647b31a20171d969c7e05515126b1aff91cc496be8"
+        ],
+        "CLM-1014": [
+          "96418b8b2191fcb5b7ed347cd81441c8a17895d10b96cbf1e506a96ef98f4592",
+          "ac1ffdc6fe8e6a81b20462a52654f62d5ada99dedc8148fb1a73a20cd65dc868"
+        ],
+        "CLM-1015": [
+          "f6615c04d23148c861f9c0ca6323fb2b474f362a8863c70076d2cf8aee30a08a",
+          "1e152437abff0d3911714a2e9b492a645323ca8ade59ad3a169f52681368f0d3"
+        ],
+        "CLM-1016": [
+          "956cf4a13fd9bd16ab1c873d2db5f3630c7ba099719baffb6b72cc4cb1d303c1",
+          "d8226b1b65dfc7edaecceb335d3d352a9b97bced14f3189981f49acb80449f31"
+        ],
+        "CLM-1017": [
+          "96418b8b2191fcb5b7ed347cd81441c8a17895d10b96cbf1e506a96ef98f4592",
+          "028ae4816786a9ba1f7d856ba9c645bff2af16a739a0596f3ef1faa4cae9a617"
+        ],
+        "CLM-1018": [
+          "96418b8b2191fcb5b7ed347cd81441c8a17895d10b96cbf1e506a96ef98f4592",
+          "ee446bfff610ca3e753b86d54aade109349184c9355b8c072fc4e3cc3e7ebe2e"
+        ],
+        "CLM-1019": [
+          "7ba9e0a9e784cf1aebee187ae107981aa190e980a346d5e4e7fe124fc60d9b89",
+          "06a13ef1012a8b66afa28cdfcb188892a306f52b98a04bcb5fb8e735131894ff"
+        ],
+        "CLM-1020": [
+          "96418b8b2191fcb5b7ed347cd81441c8a17895d10b96cbf1e506a96ef98f4592",
+          "78195177950e322914a6d8a5531a34f52e37873c2496651c11451ca2b892efd6"
+        ],
+        "CLM-1021": [
+          "09f14d053e0bea77eb79e24c4ef5f4113f39cc8c5c4490b3adf91e2ce76019bb",
+          "bce46eb3dd9d86f8bf1fdf90289c82008c524baaea91aa92988fe926136cdd7e"
+        ],
+        "CLM-1022": [
+          "7ba9e0a9e784cf1aebee187ae107981aa190e980a346d5e4e7fe124fc60d9b89",
+          "33fdedaa1e4e74f96537958d2ef78558166474de2cb1022c55d51c029e6e9027"
+        ],
+        "CLM-1023": [
+          "7ba9e0a9e784cf1aebee187ae107981aa190e980a346d5e4e7fe124fc60d9b89",
+          "c7d1da1992a449d7c5ac1ce32ad37872586c48716572f3b738be68f34cf96965"
+        ],
+        "CLM-1024": [
+          "96418b8b2191fcb5b7ed347cd81441c8a17895d10b96cbf1e506a96ef98f4592",
+          "41955c5b9dbb25f4f45e501b1cb249327781db9832d64d0a8619f96dcfe739cb"
+        ],
+        "CLM-1025": [
+          "7ba9e0a9e784cf1aebee187ae107981aa190e980a346d5e4e7fe124fc60d9b89",
+          "8a24e201bbb15f9886d028af6dd157145851314775a17bbbad6d158253c088df"
+        ]
+      },
+      "response_schema": {
+        "description": "A claims handler's decision on one claim.",
+        "properties": {
+          "rationale": {
+            "description": "2-3 sentences to explain the decision along with the relevant section of the policy",
+            "title": "Rationale",
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "approve",
+              "decline",
+              "refer"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "payout": {
+            "description": "The amount to pay in US dollars, or 0 for a decline or a referral",
+            "title": "Payout",
+            "type": "number"
+          }
+        },
+        "required": [
+          "rationale",
+          "decision",
+          "payout"
+        ],
+        "title": "ClaimDecision",
+        "type": "object"
+      },
+      "openai_strict_schema": {
+        "description": "A claims handler's decision on one claim.",
+        "properties": {
+          "rationale": {
+            "description": "2-3 sentences to explain the decision along with the relevant section of the policy",
+            "title": "Rationale",
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "approve",
+              "decline",
+              "refer"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "payout": {
+            "description": "The amount to pay in US dollars, or 0 for a decline or a referral",
+            "title": "Payout",
+            "type": "number"
+          }
+        },
+        "required": [
+          "rationale",
+          "decision",
+          "payout"
+        ],
+        "title": "ClaimDecision",
+        "type": "object",
+        "additionalProperties": false
+      }
+    }
+  }
+}
